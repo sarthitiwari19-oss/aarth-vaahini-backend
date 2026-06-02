@@ -23,6 +23,6 @@ class LoanApplication(BaseModel):
     phone: str
     loan_type: LoanType
     amount: float
-    monthly_income: str
+    monthly_income: float
     employment_type: str
     message: str | None = None
