@@ -1,6 +1,8 @@
 from fastapi import FastAPI
 from app.core.database import supabase
 
+from fastapi.middleware.cors import CORSMiddleware
+
 # otp routes
 from app.api.routes.otp import router as otp_router
 
@@ -37,7 +39,17 @@ from app.api.routes.mutual_fund import router as mutual_fund_router
 # sip routes
 from app.api.routes.sip import router as sip_router
 
+import utils.transport
+import utils.session
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # SIP ROUTES
 app.include_router(
